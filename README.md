@@ -1,6 +1,6 @@
-# Pubmed: Biomedical Literature gathering tool with Knowledge Graph Toolkit and Candidates Extraction
+# PMCorpus: Biomedical Literature gathering tool with Knowledge Graph Toolkit and Candidates Extraction
 
-Pubmed is a Python toolkit for building reproducible biomedical literature corpora from PubMed/PMC and preparing them for in-silico drug-discovery knowledge extraction. It covers PubMed search and metadata retrieval, Open Access full-text download from PMC, local SQLite persistence, and a biomedical knowledge-graph layer, together with candidate-sentence extraction for relation mining.
+PMCorpus is a Python toolkit for building reproducible biomedical literature corpora from PubMed/PMC and preparing them for in-silico drug-discovery knowledge extraction. It covers PubMed search and metadata retrieval, Open Access full-text download from PMC, local SQLite persistence, and a biomedical knowledge-graph layer, together with candidate-sentence extraction for relation mining.
 ## Table of Contents
 * [Requirements](#requirements)
 * [Installation](#installation)
