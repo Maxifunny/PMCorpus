@@ -632,7 +632,7 @@ def main():
     print(f"Articles with full text: {len(articles):,}")
 
     candidates = { 
-        article["id"]: measure_sentences(article["full_text"])
+        article["id"]: measurement_sentences(article["full_text"])
         for article in articles                                
     }
 
