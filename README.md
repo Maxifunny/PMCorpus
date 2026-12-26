@@ -11,19 +11,17 @@ PMCorpus is a Python toolkit for building reproducible biomedical literature cor
 * [Knowledge Graph](#knowledge-graph)
 * [Tests](#tests)
 * [Outputs](#outputs)
+* [Reproducibility](#reproducibility)
 * [License](#license)
 
 ## Requirements
 To make sure that you are able to work on this repository you need to:
 
-1. Download the required libraries:
+1. Install the pinned dependencies from `requirements.txt`:
    ```bash
-   pip install requests
+   pip install -r requirements.txt
    ```
-   For the test suite only:
-   ```bash
-   pip install pytest
-   ```
+   `requests==2.34.2` is required to run the toolkit. `pytest==9.1.1` is required only for the test suite.
 2. Setup the .env file:
    ```bash
     touch .env
@@ -40,15 +38,19 @@ NCBI services expect a contact e-mail in request headers, so if there is a valid
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/Maxifunny/Pubmed.git
+   git clone https://github.com/Maxifunny/PMCorpus.git
    ```
    ```bash
-   cd Pubmed
+   cd PMCorpus
    ```
 2. Ensure you have Python 3.10 or higher installed:
    ```bash
    python --version
    ```
+3. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```   
    
 The source modules are under 'src/'. Run CLI commands from the repository root so 'pubmed.db','articles/', and '.env' resolve correctly.
 
@@ -72,6 +74,8 @@ The source modules are under 'src/'. Run CLI commands from the repository root s
 | `src/populate_kg_v41.py` | Rule-based population of entities, relations, assertions, and activities |
 | `tests/` | Pytest suite |
 | `pytest.ini` | Pytest config (`pythonpath = src`) |
+| `requirements.txt` | Pinned `requests` and `pytest` versions |
+| `docs/corpus_pmids_v1.txt` | PMID and PMCID list of the 900-article evaluation corpus |
 
 ## Corpus Builder
 
@@ -110,13 +114,13 @@ Prompts for a PMID and downloads full text when PMC access is available.
 python src/retry_failures.py
 ```
 
-Revisits failed records that still lack full text.
+Retries full-text recovery only for failed records that already have a PMCID and still lack full text. Failures from the metadata stage, which have no PMCID, are not retried.
 ### Local text maintenance
 
 #### Rebuilding article
 
 ```bash
-python rebuild_text.py
+python src/rebuild_text.py
 ```
 
 `src/rebuild_text.py` regenerates `article.txt` from `article.xml` under `articles/PMC*/`.
@@ -125,7 +129,7 @@ python rebuild_text.py
 
 
 ```bash
-python sync_database.py
+python src/sync_database.py
 ```
 `src/sync_database.py` writes those texts back into `articles.full_text` in SQLite.
 
@@ -179,13 +183,24 @@ From the repository root:
 ```bash
 python -m pytest
 ```
-`pytest.ini` sets `pythonpath = src` to let the test suite resolve modules under src/. Pytests is needed only for running tests, not for using the toolkit. 
+`pytest.ini` sets `pythonpath = src` to let the test suite resolve modules under src/. Pytest is needed only for running tests, not for using the toolkit. 
 
 
 ## Outputs
 
 * `pubmed.db` — SQLite store for articles, searches, failures, and  graph tables.
 * `articles/PMC*/` — local full-text artefacts (`article.xml`, `article.txt`).
+
+## Reproducibility
+
+The evaluation corpus of 900 articles was recorded in `searches` on `2026-11-20 14:15:05` with `pubmed_total = 2369`, `requested = 1000`, `retrieved = 900`, and `full_text_downloaded = 900`. The exact PubMed query, the PMID/PMCID pairs, and the pinned package versions are stored in `docs/corpus_pmids_v1.txt` and `requirements.txt`.
+
+Offline reuse of a stored corpus is bit-exact: `src/rebuild_text.py` regenerates `article.txt` from `article.xml`, and `src/sync_database.py` writes those texts into SQLite without contacting NCBI. 
+Repeating the same live PubMed search at a later date will not produce bit-exact results, as the PubMed index, relevance ranking, and PMC Open Access membership all evolve over time.
+
+
+
+
 
 ## License
 
