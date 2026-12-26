@@ -198,7 +198,7 @@ The evaluation corpus of 900 articles was recorded in `searches` on `2026-11-20 
 Offline reuse of a stored corpus is bit-exact: `src/rebuild_text.py` regenerates `article.txt` from `article.xml`, and `src/sync_database.py` writes those texts into SQLite without contacting NCBI. 
 Repeating the same live PubMed search at a later date will not produce bit-exact results, as the PubMed index, relevance ranking, and PMC Open Access membership all evolve over time.
 
-
+The 900-article evaluation corpus is available in [`pubmed.db`](https://github.com/Maxifunny/PMCorpus/blob/v1.0.0/pubmed.db) at tag `v1.0.0`. The corresponding `articles/` directory is not tracked in Git. It is distributed as `articles_v1.0.0.zip` in the [v1.0.0 release](https://github.com/Maxifunny/PMCorpus/releases/tag/v1.0.0). The [`docs/corpus_pmids_v1.txt`](https://github.com/Maxifunny/PMCorpus/blob/v1.0.0/docs/corpus_pmids_v1.txt) manifest identifies the corpus by PMID and PMCID.
 
 
 
